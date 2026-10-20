@@ -7,12 +7,14 @@
 <meta name="description" content="Kashif Mukaddam: Flutter apps and Unity games, shipped.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&family=Instrument+Serif:ital@0;1&family=Young+Serif&family=Chakra+Petch:wght@700&family=MedievalSharp&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Silkscreen&family=Instrument+Serif:ital@0;1&family=Young+Serif&family=Chakra+Petch:wght@700&family=MedievalSharp&family=Fredoka:wght@600;700&family=Lilita+One&family=Bungee&family=Cinzel:wght@700&family=Alegreya:ital@0;1&display=swap" rel="stylesheet">
 <style>
 @property --bg   { syntax: '<color>'; inherits: true; initial-value: #A9D2F7; }
 @property --surf { syntax: '<color>'; inherits: true; initial-value: #F4F9FF; }
 @property --ink  { syntax: '<color>'; inherits: true; initial-value: #10213A; }
 @property --acc  { syntax: '<color>'; inherits: true; initial-value: #10213A; }
+@property --s0 { syntax: '<color>'; inherits: true; initial-value: #5EC2FF; }
+@property --s1 { syntax: '<color>'; inherits: true; initial-value: #CFF0FF; }
 @property --acc2 { syntax: '<color>'; inherits: true; initial-value: #4D6A8F; }
 
 :root {
@@ -31,6 +33,9 @@ body[data-theme="pitch"] { --bg:#0A1A2A; --surf:#102638; --ink:#E3F2FF; --acc:#6
 body[data-theme="lab"]   { --bg:#E8ECEF; --surf:#FFFFFF; --ink:#12171D; --acc:#0B7A70; --acc2:#E5484D; }
 body[data-theme="castle"]{ --bg:#1D1133; --surf:#2B1A4A; --ink:#EDE4FF; --acc:#F28A2E; --acc2:#FFC85E; }
 body[data-theme="sink"]  { --bg:#D7F1F8; --surf:#F3FBFE; --ink:#12355B; --acc:#1667B8; --acc2:#E8534F; }
+body[data-theme="flies"] { --bg:#CFEFFF; --surf:#FFFFFF; --ink:#24163A; --acc:#D6336C; --acc2:#F2A93B; }
+body[data-theme="debate"]{ --bg:#121A45; --surf:#18235A; --ink:#FFF6E5; --acc:#F4B942; --acc2:#E63946; }
+body[data-theme="forum"] { --bg:#4A0C0A; --surf:#5E1410; --ink:#F6EDE4; --acc:#D4A64A; --acc2:#E8CFC4; }
 body[data-theme="bonds"] { --bg:#FFE3EA; --surf:#FFF5F7; --ink:#3B1631; --acc:#E0337B; --acc2:#F59A1B; }
 body[data-theme="rogue"] { --bg:#1C0E0A; --surf:#2C1610; --ink:#F6E2CF; --acc:#FF5B1F; --acc2:#7BE36B; }
 
@@ -50,7 +55,7 @@ a { color: inherit; }
 
 /* nav */
 nav {
-  position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+  position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start;
   padding: 1rem 1.5rem; pointer-events: none;
 }
 nav > * { pointer-events: auto; }
@@ -70,6 +75,9 @@ nav > * { pointer-events: auto; }
 .lift a.on b { background: radial-gradient(circle at 35% 30%, #fff, var(--c) 75%); box-shadow: 0 0 0 2px var(--c), 0 0 14px var(--c); }
 .lift span { font: 600 .72rem 'JetBrains Mono', monospace; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .35s ease; }
 .lift a:hover span, .lift a:focus-visible span, .lift a.on span { max-width: 9rem; padding-right: .3rem; }
+.liftbtn { display: none; }
+.liftbtn button { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #FAFAFA, #C4C4C4 60%, #8E8E8E); box-shadow: 0 0 0 2px #B98F45, 0 2px 0 #111; color: #2A2C31; font-size: .9rem; }
 
 /* hero */
 .hero { --roof: clamp(110px, 13vw, 230px); min-height: 100svh; display: grid; align-content: center; padding: 7rem 0 calc(var(--roof) + 3rem);
@@ -208,6 +216,9 @@ nav > * { pointer-events: auto; }
 .t-lab { font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: -.02em; }
 .t-castle { font-family: 'MedievalSharp', serif; font-weight: 400; letter-spacing: 0; }
 .t-sink { font-family: 'Fredoka', sans-serif; font-weight: 700; letter-spacing: -.02em; }
+.t-flies { font-family: 'Lilita One', sans-serif; font-weight: 400; letter-spacing: 0; }
+.t-debate { font-family: 'Bungee', sans-serif; font-weight: 400; letter-spacing: 0; font-size: clamp(2.1rem, 5.4vw, 4.6rem); }
+.t-forum { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: .02em; }
 .t-bonds { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(3.2rem, 8vw, 6.8rem); letter-spacing: -.02em; }
 .t-rogue { font-family: 'Silkscreen', monospace; font-weight: 400; font-size: clamp(2.2rem, 5.5vw, 4.6rem); letter-spacing: 0; }
 .proj .lede { font-size: 1.2rem; line-height: 1.45; margin: 0 0 1.4rem; max-width: 36ch; }
@@ -387,6 +398,52 @@ nav > * { pointer-events: auto; }
 .skresult .sk-lose { color: var(--acc2); }
 .skresult .btn { margin-top: .5rem; padding: .5rem 1rem; font-size: .85rem; }
 
+/* shared by the quiz-style demos: answers that reveal right and wrong */
+.choices button.right { border-color: #2FB85B; background: color-mix(in srgb, #2FB85B 20%, transparent); }
+.choices button.wrong { border-color: var(--acc2); background: color-mix(in srgb, var(--acc2) 18%, transparent); }
+.choices.answered button { pointer-events: none; }
+
+/* which flies demo: a seesaw that launches the lighter thing */
+.wfsky { position: relative; height: 260px; overflow: hidden; border-radius: 14px; background: linear-gradient(var(--s0), var(--s1)); transition: --s0 .3s, --s1 .3s; }
+.wfzone { position: absolute; left: 10px; top: 8px; z-index: 3; padding: .15rem .55rem; border-radius: 99px; background: rgba(255,255,255,.88); color: #24163A; font-size: .72rem; }
+.wfgrass, .wfrig { transition: transform .8s cubic-bezier(.5,0,.7,.4); }
+.wfsky.up .wfgrass, .wfsky.up .wfrig { transform: translateY(260px); }
+.wfgrass { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: linear-gradient(#5ED36A, #3FB45A); }
+.wfrig { position: absolute; left: 11%; right: 11%; bottom: 46px; height: 130px; }
+.wffulcrum { position: absolute; left: 50%; bottom: 0; width: 46px; height: 40px; margin-left: -23px; background: #8A5A3B; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.wfplank { position: absolute; left: 0; right: 0; bottom: 38px; height: 12px; border-radius: 6px; background: linear-gradient(#F7BF5E, #D9892A); box-shadow: 0 3px 0 #A86A1E;
+  transition: rotate .45s cubic-bezier(.5,1.6,.5,1); }
+.wfitem { position: absolute; bottom: 12px; width: 66px; height: 66px; display: grid; place-items: center; text-align: center; font: 600 .66rem/1.2 'Fredoka', sans-serif; color: #24163A; }
+.wfitem img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+.wfitem.card img { width: 100%; height: 100%; object-fit: cover; border: 3px solid #fff; border-radius: 10px; }
+#wfi0 { left: 0; }
+#wfi1 { right: 0; }
+.wfscale { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; margin: .4rem 0; font-size: .8rem; }
+
+/* between the lines demo: a debate round */
+.btlcrowd { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; margin-bottom: .9rem; font-size: .72rem; }
+.btlbar { height: .7rem; overflow: hidden; border-radius: 99px; background: #3FA7D6; }
+.btlbar b { display: block; height: 100%; width: var(--v); background: #E63946; transition: width .6s cubic-bezier(.3,1.4,.5,1); }
+.btlq { margin: 0 0 .6rem; font-size: .74rem; color: var(--acc); }
+.btlline { margin-bottom: .5rem; padding: .7rem .9rem; border-radius: 14px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.btlline b { display: block; margin-bottom: .2rem; font: .92rem 'Bungee', sans-serif; }
+.btlline small { margin-left: .3rem; font: .64rem 'JetBrains Mono', monospace; opacity: .7; }
+.btlline.you b { color: #FF7A84; }
+.btlline.them b { color: #6CC4EC; }
+.btlline p { min-height: 1.4em; margin: 0; }
+.btlask { margin: .8rem 0 0; font-size: .72rem; }
+
+/* worldview demo: a school, then its dilemmas */
+.wvstep { margin: 0 0 .6rem; font-size: .72rem; }
+.wvschools { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; }
+.wvschools button { display: grid; gap: .25rem; padding: .7rem .8rem; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  background: none; color: var(--ink); text-align: left; transition: border-color .2s, background .2s; }
+.wvschools button b { font: 700 .98rem 'Cinzel', serif; }
+.wvschools button span { font: italic .82rem/1.35 'Alegreya', serif; opacity: .8; }
+.wvschools button:hover, .wvschools button:focus-visible { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.wvtext { margin: 0 0 .4rem; font: 1.12rem/1.4 'Alegreya', serif; }
+.wvchoices button { font: 1rem/1.35 'Alegreya', serif; }
+
 /* bonds demo */
 .art.bonds { border-radius: 34px; }
 .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem 1rem; align-items: end; margin-bottom: 1.2rem; }
@@ -470,7 +527,7 @@ nav > * { pointer-events: auto; }
 .doorway, .door { position: absolute; inset: calc(var(--door) / 2 - 2px) 0 0; }
 .doorway { overflow: hidden; background: radial-gradient(ellipse at 50% 100%, #FFE9C2, #E9A35E 55%, #5B301A); }
 /* the stairs you just came down, one step per floor */
-.doorway i { position: absolute; left: var(--x); right: 0; bottom: var(--y); height: 8%; background: var(--c); box-shadow: inset 0 4px 0 rgba(255,255,255,.35); }
+.doorway i { position: absolute; left: var(--x); right: 0; bottom: var(--y); height: 6%; background: var(--c); box-shadow: inset 0 4px 0 rgba(255,255,255,.35); }
 .door { transform-origin: left center; box-shadow: inset 0 0 0 5px #164548; transition: transform 1.8s cubic-bezier(.65,0,.25,1) .2s, filter 1.8s .2s;
   background: linear-gradient(90deg, rgba(0,0,0,.18), transparent 25%, rgba(255,255,255,.07) 60%, rgba(0,0,0,.2)), #1F5C60; }
 .door::before { content: ''; position: absolute; inset: 9% 15% 8%; border: 3px solid #164548; border-radius: 3px;
@@ -556,12 +613,17 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
   .art { padding: 1rem; }
   .lift { gap: .2rem; padding: .25rem .3rem; }
   nav { padding: .75rem 1rem; }
-  .lift { gap: .12rem; }
-  .lift b { width: 1.28rem; height: 1.28rem; font-size: .62rem; }
-  .readout { min-width: 2.4rem; padding: .2rem .3rem; }
   /* fade the page out behind the nav so text never shows through the logo and lift */
   nav::before { content: ''; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; background: linear-gradient(var(--bg) 60%, transparent); }
   .lift span { display: none; }
+  .liftbtn { display: block; }
+  .lift li:not(.readout):not(.liftbtn) { display: none; }
+  /* on phones the floor buttons open as a list under the readout */
+  .lift.open { flex-wrap: wrap; width: min(250px, calc(100vw - 6.5rem)); border-radius: 18px; padding: .45rem; }
+  .lift.open li:not(.readout):not(.liftbtn) { display: block; width: 100%; }
+  .lift.open .readout { flex: 1; }
+  .lift.open a { padding: .25rem .3rem; }
+  .lift.open span { display: inline; max-width: none; }
   .proj { padding: 6rem 0 4rem; }
   .building .floor, .lamp { display: none; }
 }
@@ -600,16 +662,20 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 
 <nav aria-label="Floors">
   <a class="mark" href="#top">KM</a>
-  <ol class="lift">
+  <ol class="lift" id="lift">
     <li class="readout" aria-hidden="true"><i id="dir">▼</i><em id="lvl">R</em></li>
-    <li><a href="#notes" style="--c:#2D55E0" aria-label="Floor 7: Study Notes Handler"><b>7</b><span>Study Notes</span></a></li>
-    <li><a href="#pitch" style="--c:#6FE3FF" aria-label="Floor 6: ProofPitch"><b>6</b><span>ProofPitch</span></a></li>
-    <li><a href="#phonelab" style="--c:#0B7A70" aria-label="Floor 5: PhoneLab"><b>5</b><span>PhoneLab</span></a></li>
-    <li><a href="#writers" style="--c:#F28A2E" aria-label="Floor 4: WritersBlock"><b>4</b><span>WritersBlock</span></a></li>
-    <li><a href="#bonds" style="--c:#E0337B" aria-label="Floor 3: Project Bonds"><b>3</b><span>Bonds</span></a></li>
-    <li><a href="#rogue" style="--c:#FF5B1F" aria-label="Floor 2: Project Rogue"><b>2</b><span>Rogue</span></a></li>
-    <li><a href="#sink" style="--c:#FFC93B" aria-label="Floor 1: How Far Will It Sink?"><b>1</b><span>Sink</span></a></li>
-    <li><a href="#about" style="--c:#8BD45A" aria-label="Ground floor: skills and contact"><b>G</b><span>Garden</span></a></li>
+    <li class="liftbtn"><button id="liftbtn" aria-expanded="false" aria-controls="lift" aria-label="Show all floors">☰</button></li>
+    <li><a href="#notes" style="--c:#2D55E0" aria-label="Floor 10: Study Notes Handler"><b>10</b><span>Study Notes</span></a></li>
+    <li><a href="#pitch" style="--c:#6FE3FF" aria-label="Floor 9: ProofPitch"><b>9</b><span>ProofPitch</span></a></li>
+    <li><a href="#phonelab" style="--c:#0B7A70" aria-label="Floor 8: PhoneLab"><b>8</b><span>PhoneLab</span></a></li>
+    <li><a href="#writers" style="--c:#F28A2E" aria-label="Floor 7: WritersBlock"><b>7</b><span>WritersBlock</span></a></li>
+    <li><a href="#flies" style="--c:#5ED36A" aria-label="Floor 6: Which Flies?"><b>6</b><span>Which Flies</span></a></li>
+    <li><a href="#debate" style="--c:#9B6BE0" aria-label="Floor 5: Between The Lines"><b>5</b><span>Debate</span></a></li>
+    <li><a href="#bonds" style="--c:#E0337B" aria-label="Floor 4: Project Bonds"><b>4</b><span>Bonds</span></a></li>
+    <li><a href="#rogue" style="--c:#FF5B1F" aria-label="Floor 3: Project Rogue"><b>3</b><span>Rogue</span></a></li>
+    <li><a href="#sink" style="--c:#FFC93B" aria-label="Floor 2: How Far Will It Sink?"><b>2</b><span>Sink</span></a></li>
+    <li><a href="#worldview" style="--c:#A3201A" aria-label="Floor 1: WorldView"><b>1</b><span>WorldView</span></a></li>
+    <li><a href="#about" style="--c:#F4F4F4" aria-label="Ground floor: skills and contact"><b>G</b><span>Garden</span></a></li>
   </ol>
 </nav>
 
@@ -626,17 +692,20 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
   <div class="wrap">
     <p class="first">Mohammad</p>
     <h1 class="name" aria-label="Kashif Mukaddam"><span class="line" aria-hidden="true">Kashif</span><span class="line" aria-hidden="true">Mukaddam</span></h1>
-    <p class="lede">I build Flutter apps and Unity games, and I take them all the way to the store.</p>
+    <p class="lede">I build Flutter apps, Unity games and browser games, and I ship them to the store and the web.</p>
     <p class="mono muted">BSc Computer Science · SVKM's Mithibai College, Mumbai · graduating May 2027</p>
     <div class="chips">
-      <span class="chips-label mono muted">Seven floors, one project on each</span>
-      <a class="chip" href="#notes" style="--i:0;--c:#2D55E0;--c2:#F5F0C4"><i></i><b>Study Notes Handler</b><small>7F · Flutter · on Google Play</small></a>
-      <a class="chip" href="#pitch" style="--i:1;--c:#6FE3FF;--c2:#0A1A2A"><i></i><b>ProofPitch</b><small>6F · Flutter · internship finder</small></a>
-      <a class="chip" href="#phonelab" style="--i:2;--c:#0B7A70;--c2:#E8ECEF"><i></i><b>PhoneLab</b><small>5F · Browser · phone torture lab</small></a>
-      <a class="chip" href="#writers" style="--i:3;--c:#F28A2E;--c2:#1D1133"><i></i><b>WritersBlock</b><small>4F · Android · floating notes</small></a>
-      <a class="chip" href="#bonds" style="--i:4;--c:#E0337B;--c2:#FFE3EA"><i></i><b>Project Bonds</b><small>3F · Unity · visual novel</small></a>
-      <a class="chip" href="#rogue" style="--i:5;--c:#FF5B1F;--c2:#1C0E0A"><i></i><b>Project Rogue</b><small>2F · Unity · turn-based</small></a>
-      <a class="chip" href="#sink" style="--i:6;--c:#FFC93B;--c2:#1667B8"><i></i><b>How Far Will It Sink?</b><small>1F · Browser · physics guessing game</small></a>
+      <span class="chips-label mono muted">Ten floors, one project on each</span>
+      <a class="chip" href="#notes" style="--i:0;--c:#2D55E0;--c2:#F5F0C4"><i></i><b>Study Notes Handler</b><small>10F · Flutter · on Google Play</small></a>
+      <a class="chip" href="#pitch" style="--i:1;--c:#6FE3FF;--c2:#0A1A2A"><i></i><b>ProofPitch</b><small>9F · Flutter · internship finder</small></a>
+      <a class="chip" href="#phonelab" style="--i:2;--c:#0B7A70;--c2:#E8ECEF"><i></i><b>PhoneLab</b><small>8F · Browser · phone torture lab</small></a>
+      <a class="chip" href="#writers" style="--i:3;--c:#F28A2E;--c2:#1D1133"><i></i><b>WritersBlock</b><small>7F · Android · floating notes</small></a>
+      <a class="chip" href="#flies" style="--i:4;--c:#5ED36A;--c2:#7FD1FF"><i></i><b>Which Flies?</b><small>6F · Browser · seesaw weight game</small></a>
+      <a class="chip" href="#debate" style="--i:5;--c:#9B6BE0;--c2:#121A45"><i></i><b>Between The Lines</b><small>5F · Browser · fallacy debate game</small></a>
+      <a class="chip" href="#bonds" style="--i:6;--c:#E0337B;--c2:#FFE3EA"><i></i><b>Project Bonds</b><small>4F · Unity · visual novel</small></a>
+      <a class="chip" href="#rogue" style="--i:7;--c:#FF5B1F;--c2:#1C0E0A"><i></i><b>Project Rogue</b><small>3F · Unity · turn-based</small></a>
+      <a class="chip" href="#sink" style="--i:8;--c:#FFC93B;--c2:#1667B8"><i></i><b>How Far Will It Sink?</b><small>2F · Browser · physics guessing game</small></a>
+      <a class="chip" href="#worldview" style="--i:9;--c:#A3201A;--c2:#FBFAF7"><i></i><b>WorldView</b><small>1F · Browser · philosophy game</small></a>
     </div>
   </div>
   <div class="roof-wrap" aria-hidden="true">
@@ -656,8 +725,8 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 <div class="wall r" aria-hidden="true"><i class="quoin"></i><svg class="ivy"></svg></div>
 
 <!-- STUDY NOTES -->
-<section class="proj" id="notes" data-theme="notes" data-floor="7F" aria-labelledby="notes-h">
-  <span class="floor" aria-hidden="true">7F</span>
+<section class="proj" id="notes" data-theme="notes" data-floor="10F" aria-labelledby="notes-h">
+  <span class="floor" aria-hidden="true">10F</span>
   <div class="wrap">
     <div>
       <div class="tags mono rv"><span class="tag live">Live on Google Play</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Isar</span><span class="tag">Gemini API</span></div>
@@ -685,8 +754,8 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 </section>
 
 <!-- PROOFPITCH -->
-<section class="proj" id="pitch" data-theme="pitch" data-floor="6F" aria-labelledby="pitch-h">
-  <span class="floor" aria-hidden="true">6F</span>
+<section class="proj" id="pitch" data-theme="pitch" data-floor="9F" aria-labelledby="pitch-h">
+  <span class="floor" aria-hidden="true">9F</span>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
@@ -715,8 +784,8 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 </section>
 
 <!-- PHONELAB -->
-<section class="proj" id="phonelab" data-theme="lab" data-floor="5F" aria-labelledby="phonelab-h">
-  <span class="floor" aria-hidden="true">5F</span>
+<section class="proj" id="phonelab" data-theme="lab" data-floor="8F" aria-labelledby="phonelab-h">
+  <span class="floor" aria-hidden="true">8F</span>
   <div class="wrap">
     <div>
       <div class="tags mono rv"><span class="tag live">Live in your browser</span><span class="tag">JavaScript</span><span class="tag">Canvas 3D</span><span class="tag">No libraries</span></div>
@@ -758,8 +827,8 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 </section>
 
 <!-- WRITERSBLOCK -->
-<section class="proj" id="writers" data-theme="castle" data-floor="4F" aria-labelledby="writers-h">
-  <span class="floor" aria-hidden="true">4F</span>
+<section class="proj" id="writers" data-theme="castle" data-floor="7F" aria-labelledby="writers-h">
+  <span class="floor" aria-hidden="true">7F</span>
   <div class="wrap">
     <div>
       <div class="tags mono rv"><span class="tag">In development</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">ML Kit OCR</span></div>
@@ -805,9 +874,78 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
   </div>
 </section>
 
+<!-- WHICH FLIES -->
+<section class="proj" id="flies" data-theme="flies" data-floor="6F" aria-labelledby="flies-h">
+  <span class="floor" aria-hidden="true">6F</span>
+  <div class="wrap">
+    <div>
+      <div class="tags mono rv"><span class="tag live">Live in your browser</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">No build step</span></div>
+      <h2 class="title t-flies" id="flies-h">Which Flies?</h2>
+      <p class="lede rv" style="--d:1">A seesaw weight game. Two things sit on a seesaw: tap the one you think is lighter. The heavy one slams down and the light one gets launched.</p>
+      <ul class="pts">
+        <li class="rv" style="--d:2">The bigger the weight gap, the farther it flies: through the backyard, the city, the desert and the ocean, past the Moon and the planets, out of the galaxy and beyond the observable universe.</li>
+        <li class="rv" style="--d:3">Pokémon at their official Pokédex weights, pop-culture icons, animals, landmarks, planets and black holes, from a banana to TON 618.</li>
+        <li class="rv" style="--d:4">Every landing is measured against something you know: football fields, Eiffel Towers laid flat, trips to the Moon, light-years.</li>
+        <li class="rv" style="--d:5">Plain HTML and JavaScript drawn on a canvas, with no build step. Weights that are fan estimates are marked ≈.</li>
+      </ul>
+      <div class="links rv" style="--d:6">
+        <a class="btn solid" href="https://akashi7766.github.io/which-flies/" target="_blank" rel="noopener">Play the game ↗</a>
+        <a class="btn" href="https://github.com/Akashi7766/which-flies" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="rv" style="--d:2">
+      <div class="art wf">
+        <div class="skhead"><span class="mono">Tap the lighter one</span><span class="mono muted" id="wfscore">Streak 0 · Total 0 m</span></div>
+        <div class="wfsky" id="wfsky" aria-hidden="true">
+          <span class="wfzone mono" id="wfzone">The Backyard</span>
+          <div class="wfrig"><div class="wfplank" id="wfplank"><i class="wfitem" id="wfi0"></i><i class="wfitem" id="wfi1"></i></div><div class="wffulcrum"></div></div>
+          <div class="wfgrass"></div>
+        </div>
+        <div class="skpick"><button id="wfp0" disabled>Loading…</button><button id="wfp1" disabled>Loading…</button></div>
+        <div class="skresult" id="wfresult" aria-live="polite"></div>
+      </div>
+      <p class="art-cap mono muted">A round of the real game, on its own item list and launch formula: the heavier the heavy one, the farther the light one goes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BETWEEN THE LINES -->
+<section class="proj" id="debate" data-theme="debate" data-floor="5F" aria-labelledby="debate-h">
+  <span class="floor" aria-hidden="true">5F</span>
+  <div class="wrap">
+    <div>
+      <div class="tags mono rv"><span class="tag live">Live on Firebase</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Web Audio</span></div>
+      <h2 class="title t-debate" id="debate-h">Between The Lines</h2>
+      <p class="lede rv" style="--d:1">A debate game about logical fallacies. Your opponent answers you with a fallacy, and you call out which one it is to win the crowd.</p>
+      <ul class="pts">
+        <li class="rv" style="--d:2">Five opponents, from Pip Pemberton (two answers to choose from) to Donny Dump (all 24 fallacies, from a dropdown). Right calls win supporters; reach 100 and your opponent's podium explodes.</li>
+        <li class="rv" style="--d:3">A generator builds 2,400 distinct debates per difficulty from 50 civic topics, 24 fallacies and swappable details, mixed with 96 hand-written rounds. A test renders every combination and fails on broken grammar.</li>
+        <li class="rv" style="--d:4">Every sound is synthesised live with the Web Audio API, and the hall stays alive between moves: camera flashes, applause, coughs and creaking seats.</li>
+        <li class="rv" style="--d:5">The Fallacy Book explains all 24 fallacies, each with an example from the game.</li>
+      </ul>
+      <div class="links rv" style="--d:6">
+        <a class="btn solid" href="https://between-the-lines-game.web.app/" target="_blank" rel="noopener">Play the debate ↗</a>
+        <span class="btn private"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/></svg>Private repo</span>
+      </div>
+    </div>
+    <div class="rv" style="--d:2">
+      <div class="art btl">
+        <div class="btlcrowd"><span class="mono" id="btlyou">You 50</span><div class="btlbar" aria-hidden="true"><b id="btlbar" style="--v:50%"></b></div><span class="mono" id="btlthem">Dana 50</span></div>
+        <p class="btlq mono" id="btlq"></p>
+        <div class="btlline you"><b>You</b><p id="btlyouline"></p></div>
+        <div class="btlline them"><b>Dana Dodge<small>Two-term mayor</small></b><p id="btlthemline"></p></div>
+        <p class="btlask mono muted">Which fallacy is that?</p>
+        <div class="choices" id="btlchoices"></div>
+        <div class="skresult" id="btlwhy" aria-live="polite"></div>
+      </div>
+      <p class="art-cap mono muted">The game's own hand-written rounds and fallacy definitions, copied in because its repo is private. You face Dana Dodge, the medium opponent, with four answers to pick from.</p>
+    </div>
+  </div>
+</section>
+
 <!-- BONDS -->
-<section class="proj" id="bonds" data-theme="bonds" data-floor="3F" aria-labelledby="bonds-h">
-  <span class="floor" aria-hidden="true">3F</span>
+<section class="proj" id="bonds" data-theme="bonds" data-floor="4F" aria-labelledby="bonds-h">
+  <span class="floor" aria-hidden="true">4F</span>
   <div class="wrap">
     <div>
       <div class="tags mono rv"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Visual novel</span></div>
@@ -837,8 +975,8 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 </section>
 
 <!-- ROGUE -->
-<section class="proj" id="rogue" data-theme="rogue" data-floor="2F" aria-labelledby="rogue-h">
-  <span class="floor" aria-hidden="true">2F</span>
+<section class="proj" id="rogue" data-theme="rogue" data-floor="3F" aria-labelledby="rogue-h">
+  <span class="floor" aria-hidden="true">3F</span>
   <div class="wrap">
     <div>
       <div class="tags mono rv"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Turn-based</span></div>
@@ -872,15 +1010,15 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
 </section>
 
 <!-- HOW FAR WILL IT SINK -->
-<section class="proj" id="sink" data-theme="sink" data-floor="1F" aria-labelledby="sink-h">
-  <span class="floor" aria-hidden="true">1F</span>
+<section class="proj" id="sink" data-theme="sink" data-floor="2F" aria-labelledby="sink-h">
+  <span class="floor" aria-hidden="true">2F</span>
   <div class="wrap">
     <div>
       <div class="tags mono rv"><span class="tag live">Live in your browser</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Real physics</span></div>
       <h2 class="title t-sink" id="sink-h">How Far Will It Sink?</h2>
       <p class="lede rv" style="--d:1">A browser game. Two objects are dropped over the Mariana Trench: pick the one that sinks deeper in 30 minutes. One wrong guess and it's game over.</p>
       <ul class="pts">
-        <li class="rv" style="--d:2">545 objects, from a potato to the Titanic, plus all 151 original Pokémon built from their official Pokédex height and weight.</li>
+        <li class="rv" style="--d:2">1,576 objects: everyday things, sea life, landmarks, vehicles and food, plus all 1,025 Pokémon at their official Pokédex weights.</li>
         <li class="rv" style="--d:3">Every depth comes from real physics: an object's real mass and size decide whether it floats, and its drag decides how fast it falls. Each result shows the weight and density used.</li>
         <li class="rv" style="--d:4">A dive through all five ocean zones with depth-appropriate sea life, down to the Challenger Deep at 10,935 m.</li>
         <li class="rv" style="--d:5">It gets hard fast: by a score of 10 the two depths are within a few percent. A test script checks the formula against measured sinking speeds and every object's mass against its size.</li>
@@ -905,10 +1043,38 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
     </div>
   </div>
 </section>
+
+<!-- WORLDVIEW -->
+<section class="proj" id="worldview" data-theme="forum" data-floor="1F" aria-labelledby="worldview-h">
+  <span class="floor" aria-hidden="true">1F</span>
+  <div class="wrap">
+    <div>
+      <div class="tags mono rv"><span class="tag live">Live in your browser</span><span class="tag">JavaScript</span><span class="tag">Web Audio</span><span class="tag">No dependencies</span></div>
+      <h2 class="title t-forum" id="worldview-h">WorldView</h2>
+      <p class="lede rv" style="--d:1">A Roman-themed philosophy game. Pick a school of thought and live by it, one dilemma at a time.</p>
+      <ul class="pts">
+        <li class="rv" style="--d:2">Six schools: Stoicism, Epicureanism, Cynicism, Utilitarianism, Kantian ethics and Existentialism. The Trial draws 20 dilemmas from a pool of 200, each with four answers, and only one is your school's.</li>
+        <li class="rv" style="--d:3">Your score decides which great philosopher you become: a top-scoring Stoic ends as Marcus Aurelius, an Existentialist as Jean-Paul Sartre.</li>
+        <li class="rv" style="--d:4">The Oracle asks 50 questions with no right answers and tells you which school you belong to.</li>
+        <li class="rv" style="--d:5">Every answer plays out on a little stage, scripted in the game's own tiny animation language, with synthesised Web Audio and no dependencies.</li>
+      </ul>
+      <div class="links rv" style="--d:6">
+        <a class="btn solid" href="https://akashi7766.github.io/WorldView/" target="_blank" rel="noopener">Play the game ↗</a>
+        <a class="btn" href="https://github.com/Akashi7766/WorldView" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="rv" style="--d:2">
+      <div class="art wv" aria-live="polite">
+        <div id="wvstage"><p class="mono muted">Loading the dilemmas…</p></div>
+      </div>
+      <p class="art-cap mono muted">Real dilemmas from the game's pool of 200, with your school's answer shuffled in among three rivals, as in the Trial.</p>
+    </div>
+  </div>
+</section>
 </div><!-- /building -->
 
 <section class="ground" id="about" aria-labelledby="about-h">
-  <div class="facade" aria-hidden="true" data-theme="sink" data-floor="G" data-nav="about">
+  <div class="facade" aria-hidden="true" data-theme="forum" data-floor="G" data-nav="about">
     <div class="cornice"></div>
     <i class="quoin l"></i><i class="quoin r"></i>
     <div class="win l"><i class="shutter"></i><div class="pane"><i class="glass"></i></div><i class="shutter"></i><b class="box"></b></div>
@@ -918,8 +1084,7 @@ footer { padding: 4rem 0 2rem; display: flex; justify-content: space-between; fl
     <div class="door-frame">
       <div class="fan"></div>
       <div class="doorway">
-        <i style="--x:0;--y:0;--c:#FFC93B"></i><i style="--x:12%;--y:8%;--c:#FF5B1F"></i><i style="--x:24%;--y:16%;--c:#E0337B"></i><i style="--x:36%;--y:24%;--c:#F28A2E"></i>
-        <i style="--x:48%;--y:32%;--c:#0B7A70"></i><i style="--x:60%;--y:40%;--c:#6FE3FF"></i><i style="--x:72%;--y:48%;--c:#2D55E0"></i>
+        <i style="--x:0%;--y:0%;--c:#A3201A"></i><i style="--x:9%;--y:6%;--c:#FFC93B"></i><i style="--x:18%;--y:12%;--c:#FF5B1F"></i><i style="--x:27%;--y:18%;--c:#E0337B"></i><i style="--x:36%;--y:24%;--c:#9B6BE0"></i><i style="--x:45%;--y:30%;--c:#5ED36A"></i><i style="--x:54%;--y:36%;--c:#F28A2E"></i><i style="--x:63%;--y:42%;--c:#0B7A70"></i><i style="--x:72%;--y:48%;--c:#6FE3FF"></i><i style="--x:81%;--y:54%;--c:#2D55E0"></i>
       </div>
       <div class="door"></div>
     </div>
@@ -1279,6 +1444,205 @@ fetch('https://akashi7766.github.io/sink-game/items.js')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .then(src => { skLib = new Function(src + '\nreturn { ITEMS, MAXD, makeVariant };')(); skRound(); })
   .catch(() => { sk.res.innerHTML = '<p>Couldn\'t load the game\'s data. Use Play the game to try the full version.</p>'; });
+
+/* ---------- shared: a shuffled copy ---------- */
+const shuffled = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+/* ---------- lift on phones: the readout opens the full floor list ---------- */
+const lift = $('#lift'), liftBtn = $('#liftbtn');
+const liftOpen = open => { lift.classList.toggle('open', open); liftBtn.setAttribute('aria-expanded', open); liftBtn.textContent = open ? '✕' : '☰'; };
+liftBtn.addEventListener('click', () => liftOpen(!lift.classList.contains('open')));
+lift.addEventListener('click', e => { if (e.target.closest('a')) liftOpen(false); });
+document.addEventListener('click', e => { if (!e.target.closest('#lift')) liftOpen(false); });
+
+/* ---------- Which Flies?: a round on the game's own item list and launch formula ---------- */
+const wf = { sky: $('#wfsky'), zone: $('#wfzone'), plank: $('#wfplank'), it: [$('#wfi0'), $('#wfi1')], b: [$('#wfp0'), $('#wfp1')], res: $('#wfresult') };
+const WF_Z = [ // the game's zones: where a flight of 10^at metres ends up, and that sky
+  [-99, 'The Backyard', '#5EC2FF', '#CFF0FF'], [2, 'Suburbia', '#62B8FF', '#D8F1FF'], [3, 'Downtown', '#6AA8FF', '#FFE0C7'], [4, 'Farm country', '#62C0FF', '#EAF7C8'],
+  [5, 'The desert', '#FF9F5A', '#FFE7A3'], [6, 'Open ocean', '#3FA9FF', '#BDEAFF'], [7, 'The frozen north', '#8EBEFF', '#EEF8FF'], [7.6, 'Lapped Earth — going up', '#27408F', '#86B6FF'],
+  [8.3, 'Near the Moon', '#0D0D2E', '#22225A'], [9.6, 'Mars and its moons', '#1A0B1E', '#3D1530'], [11.3, 'The asteroid belt', '#0E0B1A', '#2A2238'], [11.8, 'Jupiter and Saturn', '#120A08', '#3A2416'],
+  [12.4, 'The ice giants', '#04121E', '#0E3550'], [12.75, 'Pluto and the Kuiper belt', '#0B0A14', '#24203A'], [14, 'The Oort cloud', '#05060F', '#14183A'], [16.3, 'The nearest stars', '#05040F', '#160B33'],
+  [17.5, 'The Milky Way', '#12052B', '#3A1257'], [20.2, 'The galactic core', '#1F0A05', '#4A1A0A'], [21.2, 'Between galaxies', '#000000', '#0A0A1E'], [23.5, 'The cosmic web', '#05001A', '#1B0B3A'],
+  [26.94, 'Outside the observable universe', '#FF4F7B', '#FFD23F'], [32, 'The multiverse', '#2A0F5C', '#16B8A6'], [40, 'Where cartoons go when they fly too far', '#7CF2C9', '#FFF27A'],
+  [60, 'Somewhere even physics gave up', '#FFFFFF', '#DCD6FF'], [80, 'The edge of the scoreboard', '#24163A', '#FF4F7B']];
+const WF_MARKS = [[105, 'a football field', 'football fields'], [330, 'an Eiffel Tower, laid flat', 'Eiffel Towers, laid flat'], [8849, 'a Mount Everest, sideways', 'Mount Everests, sideways'],
+  [40075e3, 'a lap around Earth', 'laps around Earth'], [3.844e8, 'a trip to the Moon', 'trips to the Moon'], [1.496e11, 'a trip to the Sun', 'trips to the Sun'], [6.29e11, 'a trip to Jupiter', 'trips to Jupiter'],
+  [5.9e12, 'a trip to Pluto', 'trips to Pluto'], [9.461e15, 'one light-year', 'light-years'], [4.0e16, 'a trip to the nearest star', 'trips to the nearest star'],
+  [1e21, 'the Milky Way, end to end', 'Milky Ways, end to end'], [2.4e22, 'a trip to Andromeda', 'trips to Andromeda'], [8.8e26, 'the whole observable universe', 'observable universes']];
+// number and distance formatting copied from the game, so results read the way they do there
+const wfCompact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+const wfNum = x => x < 10 ? String(+x.toFixed(1)) : x < 1e15 ? wfCompact.format(x) : `10<sup>${Math.round(Math.log10(x))}</sup>`;
+const wfSci = x => { const e = Math.floor(Math.log10(x)); return `${+(x / 10 ** e).toFixed(2)} × 10<sup>${e}</sup>`; };
+const wfKg = kg => kg < 1e-6 ? `${wfSci(kg)} kg` : kg < .001 ? `${+(kg * 1e6).toPrecision(3)} mg` : kg < 1 ? `${+(kg * 1000).toPrecision(3)} g`
+  : kg < 1000 ? `${kg.toLocaleString('en')} kg` : kg < 1e9 ? `${(kg / 1000).toLocaleString('en', { maximumFractionDigits: 1 })} tonnes` : `${wfSci(kg)} kg`;
+const wfDist = d => d < 10 ? `${d.toFixed(1)} m` : d < 1000 ? `${Math.round(d)} m` : d < 1.496e11 ? `${(d / 1000).toLocaleString('en', { maximumFractionDigits: d < 1e4 ? 1 : 0 })} km`
+  : d < 9.461e15 ? `${wfNum(d / 1.496e11)} AU` : `${wfNum(d / 9.461e15)} light-years`;
+function wfLandmark(d) {
+  let m = null; for (const k of WF_MARKS) if (d >= k[0]) m = k;
+  if (!m) return 'It barely cleared the seesaw.';
+  const x = d / m[0];
+  return x < 1.5 ? `That's about ${m[1]}.` : `That's about ${wfNum(x)} ${m[2]}.`;
+}
+const wfZoneIdx = lg => { let i = 0; while (i < WF_Z.length - 1 && lg >= WF_Z[i + 1][0]) i++; return i; };
+const WF_ODDS = [['thing', .28], ['pop', .28], ['poke', .17], ['real', .13], ['huge', .14]]; // the game's mix, so no one kind takes over
+let wfItems, wfByCat = {}, wfPair, wfLast = [], wfStreak = 0, wfTotal = 0, wfBusy = true;
+function wfRandom() {
+  let r = Math.random(), cat = 'thing';
+  for (const [c, p] of WF_ODDS) if ((r -= p) < 0) { cat = c; break; }
+  const list = wfByCat[cat] || wfItems; return list[Math.random() * list.length | 0];
+}
+function wfNewPair() { // the game's newPair(): half the rounds are a closer call
+  let a, b, n = 0;
+  const close = Math.random() < .5, gap = () => Math.abs(Math.log10(a.kg / b.kg));
+  do { a = wfRandom(); b = wfRandom(); } while (!(a !== b && !wfLast.includes(a) && !wfLast.includes(b) && gap() > .03 && (!close || gap() < 1.3)) && ++n < 500);
+  wfLast = [...wfLast, a, b].slice(-60);
+  return [a, b];
+}
+function wfSky(i) { const [, name, s0, s1] = WF_Z[i]; wf.sky.style.setProperty('--s0', s0); wf.sky.style.setProperty('--s1', s1); wf.zone.textContent = name; }
+function wfPaint(el, it) {
+  el.getAnimations().forEach(a => a.cancel());
+  el.className = 'wfitem' + (it.card ? ' card' : ''); el.textContent = '';
+  const im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.src = it.src;
+  im.onerror = () => { el.textContent = it.n; }; // a picture that won't load falls back to the name
+  el.append(im);
+}
+function wfRound() {
+  wfPair = wfNewPair(); wf.res.innerHTML = ''; wf.sky.classList.remove('up'); wf.plank.style.rotate = '0deg'; wfSky(0);
+  wf.it.forEach((el, i) => wfPaint(el, wfPair[i]));
+  wf.b.forEach((b, i) => { b.disabled = false; b.classList.remove('chosen'); b.textContent = wfPair[i].n; b.setAttribute('aria-label', `${wfPair[i].n} is lighter`); });
+  wfBusy = false;
+}
+async function wfChoose(side) {
+  if (wfBusy) return; wfBusy = true;
+  wf.b.forEach((b, j) => { b.disabled = true; b.classList.toggle('chosen', j === side); });
+  const heavy = wfPair[0].kg > wfPair[1].kg ? 0 : 1, light = 1 - heavy, correct = side === light;
+  const ratio = wfPair[heavy].kg / wfPair[light].kg, D = 30 * ratio ** 1.1, zone = wfZoneIdx(Math.log10(D + 1)); // the game's launch formula
+  wf.plank.style.rotate = heavy ? '12deg' : '-12deg';
+  await sleep(380);
+  const dir = light ? 1 : -1;
+  if (!RM) wf.it[light].animate([{ transform: 'none' }, { transform: `translate(${dir * 70}px, -340px) rotate(${dir * 600}deg)`, opacity: 0 }],
+    { duration: 1100, easing: 'cubic-bezier(.3,.6,.6,1)', fill: 'forwards' });
+  for (let i = 1; i <= zone; i++) { await sleep(Math.max(70, 1700 / zone)); wfSky(i); if (i >= 7) wf.sky.classList.add('up'); } // fly up through each zone it passes
+  await sleep(500);
+  if (correct) { wfStreak++; wfTotal += D; } else wfStreak = 0;
+  const H_ = wfPair[heavy], L_ = wfPair[light], row = it => `<span>${esc(it.n)}</span><b>${it.est ? '≈ ' : ''}${wfKg(it.kg)}</b>`;
+  const notes = [H_, L_].filter(it => it.note).map(it => `${esc(it.n)}: ${esc(it.note)}`);
+  if ([H_, L_].some(it => it.est)) notes.push('≈ fan estimate');
+  wf.res.innerHTML = `<b class="${correct ? 'sk-win' : 'sk-lose'}">${correct ? 'Correct!' : 'Not quite'}</b>` +
+    `<p><b>${correct ? `${esc(L_.n)} flew ${wfDist(D)}` : `${esc(H_.n)} is the heavy one`}</b><br>` +
+    `${correct ? wfLandmark(D) : `${esc(L_.n)} still flew ${wfDist(D)}, but picks only count when you choose the lighter one. Streak reset.`}</p>` +
+    `<div class="wfscale">${row(H_)}${row(L_)}<span>${esc(H_.n)} is</span><b>${wfNum(ratio)}× heavier</b></div>` +
+    (notes.length ? `<p class="mono muted">${notes.join(' · ')}</p>` : '');
+  const next = document.createElement('button'); next.className = 'btn solid'; next.textContent = 'Next round ➜'; next.onclick = wfRound;
+  wf.res.append(next);
+  $('#wfscore').innerHTML = `Streak ${wfStreak} · Total ${wfTotal ? wfDist(wfTotal) : '0 m'}`;
+}
+wf.b.forEach((b, i) => b.addEventListener('click', () => wfChoose(i)));
+fetch('https://akashi7766.github.io/which-flies/items.js')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(src => {
+    wfItems = new Function(src + '\nreturn EXTRA;')().filter(it => it.kg > 0 && it.src);
+    for (const it of wfItems) (wfByCat[it.cat] ||= []).push(it);
+    wfRound();
+  })
+  .catch(() => { wf.res.innerHTML = "<p>Couldn't load the game's item list. Use Play the game to try the full version.</p>"; });
+
+/* ---------- Between The Lines: rounds and fallacies copied from the game (its repo is private) ---------- */
+const BTL_FALLACIES = [{"id": "ad-hominem", "name": "Ad hominem", "def": "Attacks the person making the argument instead of the argument itself."}, {"id": "straw-man", "name": "Straw man", "def": "Twists the other side's point into a weaker version, then knocks that down."}, {"id": "false-dilemma", "name": "False dilemma", "def": "Presents two options as the only ones when more exist."}, {"id": "slippery-slope", "name": "Slippery slope", "def": "Claims one step will inevitably lead to an extreme outcome without showing how."}, {"id": "appeal-to-authority", "name": "Appeal to authority", "def": "Treats a claim as true because someone famous or powerful said it, often outside their expertise."}, {"id": "bandwagon", "name": "Bandwagon", "def": "Treats a claim as true because lots of people believe it or do it."}, {"id": "red-herring", "name": "Red herring", "def": "Changes the subject to something irrelevant to dodge the point."}, {"id": "hasty-generalization", "name": "Hasty generalization", "def": "Draws a broad conclusion from too few or unrepresentative cases."}, {"id": "circular-reasoning", "name": "Circular reasoning", "def": "Uses the conclusion as its own evidence."}, {"id": "appeal-to-emotion", "name": "Appeal to emotion", "def": "Uses fear, pity, guilt or pride in place of evidence."}, {"id": "tu-quoque", "name": "Tu quoque", "def": "Deflects criticism by pointing at the critic's own hypocrisy. Also called whataboutism."}, {"id": "false-cause", "name": "False cause", "def": "Assumes that because one thing followed another, the first caused the second."}, {"id": "appeal-to-nature", "name": "Appeal to nature", "def": "Claims something is good because it's natural, or bad because it isn't."}, {"id": "no-true-scotsman", "name": "No true Scotsman", "def": "Redefines a group on the spot to exclude a counterexample."}, {"id": "loaded-question", "name": "Loaded question", "def": "Asks a question with an unproven accusation built into it."}, {"id": "burden-of-proof", "name": "Shifting the burden of proof", "def": "Makes a claim, then demands others disprove it instead of supporting it."}, {"id": "anecdotal", "name": "Anecdotal evidence", "def": "Uses one personal story to outweigh broader evidence."}, {"id": "sunk-cost", "name": "Sunk cost", "def": "Keeps going because of what's already been spent, not because of what's still to gain."}, {"id": "appeal-to-ignorance", "name": "Appeal to ignorance", "def": "Claims something is true because it hasn't been proven false, or the reverse."}, {"id": "moving-goalposts", "name": "Moving the goalposts", "def": "Raises the bar for evidence after the original bar has been met."}, {"id": "middle-ground", "name": "Middle ground", "def": "Assumes the compromise between two positions must be the truth."}, {"id": "genetic", "name": "Genetic fallacy", "def": "Judges an idea by where it came from instead of on its merits."}, {"id": "equivocation", "name": "Equivocation", "def": "Quietly switches the meaning of a word partway through an argument."}, {"id": "tradition", "name": "Appeal to tradition", "def": "Claims something is right because it's always been done that way."}];
+const BTL_ROUNDS = [{"answer": "ad-hominem", "topic": "Should the voting age be lowered to sixteen?", "you": "Sixteen-year-olds can work and pay taxes, so they should have a say in how those taxes are spent.", "them": "My opponent was suspended in high school. Forgive me if I don't take advice about teenagers from them.", "why": "Your school record has nothing to do with whether sixteen-year-olds should vote."}, {"answer": "straw-man", "topic": "Should there be a tax on sugary drinks?", "you": "A small tax on sugary drinks could pay for school sports programs.", "them": "My opponent thinks you're too stupid to choose your own lunch and wants the government inside your fridge.", "why": "You described a small tax that funds sports. They argued against a government takeover of your fridge that you never proposed."}, {"answer": "false-dilemma", "topic": "How should we fix traffic on the bridge?", "you": "Better bus service and staggered work hours could ease the rush.", "them": "There are two choices here: build a second bridge, or accept gridlock forever.", "why": "You named other options and they ignored them."}, {"answer": "slippery-slope", "topic": "Should the voting age be lowered to sixteen?", "you": "Sixteen-year-olds pay tax on their wages, so they deserve a vote.", "them": "If sixteen-year-olds vote, next it'll be twelve-year-olds, then toddlers voting on nap time.", "why": "Nothing about sixteen leads to toddlers voting. They assumed an unstoppable chain."}, {"answer": "appeal-to-authority", "topic": "Should students stay in school until eighteen?", "you": "Education researchers found that staying in school longer raises lifetime earnings.", "them": "A billionaire who dropped out at fifteen says school is a waste of time, and he's richer than anyone in this room.", "why": "Being rich doesn't make someone an authority on education."}, {"answer": "bandwagon", "topic": "Should we ban plastic bags?", "you": "A small fee might cut use just as much as a full ban.", "them": "Sixty countries have banned them. Sixty countries can't all be wrong.", "why": "Counting countries shows popularity, not whether a ban beats a fee."}, {"answer": "red-herring", "topic": "Will the housing plan raise property taxes?", "you": "Will your housing plan raise property taxes, yes or no?", "them": "What I'll say is that my grandfather built houses with his own two hands, and he taught me the value of hard work.", "why": "Their grandfather's work doesn't answer the tax question."}, {"answer": "hasty-generalization", "topic": "Should the youth center stay open?", "you": "It serves four hundred teenagers a week.", "them": "Two teenagers there were rude to my staff last month. Clearly those kids are trouble.", "why": "Two teenagers can't speak for four hundred."}, {"answer": "circular-reasoning", "topic": "Is the new labor law fair?", "you": "Your law gives some workers fewer protections. How is that fair?", "them": "It's fair because it treats everyone fairly.", "why": "'Fair because it's fair' gives no reason at all."}, {"answer": "appeal-to-emotion", "topic": "Should the city build a new stadium?", "you": "Repairing the old stadium costs half as much and makes it just as safe.", "them": "Imagine your kids' faces in a shiny new stadium, cheering for our team. Don't they deserve that joy?", "why": "They answered a cost comparison with a heartwarming picture."}, {"answer": "tu-quoque", "topic": "Should the government cut its own spending?", "you": "Your department spent two million on consultants last year.", "them": "Your party hired consultants too when it was in power. Pot, meet kettle.", "why": "What your side did doesn't justify their spending."}, {"answer": "false-cause", "topic": "Did the youth curfew reduce crime?", "you": "Crime fell in every city this year, curfew or not.", "them": "We brought in the curfew, and crime fell. That proves the curfew worked.", "why": "Crime fell everywhere, so the curfew may have done nothing."}, {"answer": "appeal-to-nature", "topic": "Should farms grow pest-resistant crops?", "you": "In trials they cut pesticide use in half.", "them": "If nature didn't make it, it doesn't belong on our plates.", "why": "Whether a crop is natural says nothing about whether it's safe or useful."}, {"answer": "no-true-scotsman", "topic": "Do business owners want the new rules?", "you": "You claimed no business owner supports these rules. The bakery owners' association endorsed them.", "them": "Real business owners would never back rules like these, so they don't count.", "why": "They redefined 'real business owner' to exclude the counterexample."}, {"answer": "loaded-question", "topic": "Questions for each other", "you": "I'd like to ask about your plan for schools.", "them": "Before that, have you stopped wasting taxpayers' money yet?", "why": "Answering yes or no would admit you were wasting money."}, {"answer": "burden-of-proof", "topic": "Was the last election fair?", "you": "You say the election was rigged. Show us how.", "them": "It's not my job to prove it. Show me it wasn't rigged.", "why": "The person claiming rigging has to back it up."}, {"answer": "anecdotal", "topic": "Do free school meals help?", "you": "Attendance rose eight percent in schools that offer free meals.", "them": "My neighbor's kid gets free meals and still skips class. The program doesn't work.", "why": "One child's attendance doesn't outweigh the figures from many schools."}, {"answer": "sunk-cost", "topic": "Should the city keep the struggling recycling plant?", "you": "It loses money every month and recycles less than promised.", "them": "We spent ten years building it. Shutting it down would waste all that effort.", "why": "Past years can't be recovered. Keeping it only makes sense if its future is worth it."}, {"answer": "appeal-to-ignorance", "topic": "Is the new pesticide safe for bees?", "you": "Has anyone actually tested its effect on bees?", "them": "No one has shown it harms bees, so it must be safe for them.", "why": "If nobody tested it, we simply don't know. That isn't proof of safety."}, {"answer": "moving-goalposts", "topic": "Did the anti-burglary plan work?", "you": "You asked for a ten percent drop in burglaries. They dropped twelve percent.", "them": "Burglaries were never the real test. Show me a drop in every type of crime.", "why": "Their own target was met, so they swapped in a new one."}, {"answer": "middle-ground", "topic": "Is the lake water safe to drink?", "you": "The lab found dangerous bacteria in it.", "them": "The tourism board says it's pristine. The truth is in the middle, so it's mostly safe.", "why": "A lab test and a tourism board aren't equal sides to split."}, {"answer": "genetic", "topic": "Should we use the new budgeting method?", "you": "It saved another state millions.", "them": "That method was invented in a country I don't like, so it's not for us.", "why": "Where an idea came from isn't a reason to reject it."}, {"answer": "equivocation", "topic": "Should city parks stay free for everyone?", "you": "Public parks should be free.", "them": "Nothing is free. Someone pays the gardeners. So my opponent is lying to you.", "why": "'Free' shifts from 'free to enter' to 'costs nothing to run'."}, {"answer": "tradition", "topic": "Should parliament stop sitting past midnight?", "you": "Late sessions lead to tired mistakes in new laws.", "them": "Parliament has always sat late. It's tradition, and tradition exists for a reason.", "why": "They never name the reason. Habit alone isn't an argument."}];
+let btlYou = 50, btlRight = 0, btlWrong = 0, btlDeck = [], btlRound, btlRun = 0;
+function btlCrowd() {
+  $('#btlbar').style.setProperty('--v', btlYou + '%');
+  $('#btlyou').textContent = `You ${btlYou}`; $('#btlthem').textContent = `Dana ${100 - btlYou}`;
+}
+async function btlPlay() {
+  const run = ++btlRun, box = $('#btlchoices');
+  if (!btlDeck.length) btlDeck = shuffled(BTL_ROUNDS);
+  btlRound = btlDeck.pop();
+  box.innerHTML = ''; box.classList.remove('answered'); $('#btlwhy').innerHTML = '';
+  $('#btlthemline').textContent = '';
+  $('#btlq').textContent = 'Moderator: ' + btlRound.topic;
+  if (!(await type($('#btlyouline'), btlRound.you, 14)) || run !== btlRun) return;
+  await sleep(350);
+  if (!(await type($('#btlthemline'), btlRound.them, 16)) || run !== btlRun) return;
+  // the medium level: the right fallacy among four
+  const ids = shuffled([btlRound.answer, ...shuffled(BTL_FALLACIES.map(f => f.id).filter(id => id !== btlRound.answer)).slice(0, 3)]);
+  ids.forEach((id, i) => {
+    const b = document.createElement('button'); b.style.setProperty('--i', i); b.dataset.id = id;
+    b.textContent = BTL_FALLACIES.find(f => f.id === id).name;
+    b.onclick = () => btlAnswer(id);
+    box.append(b);
+  });
+}
+function btlAnswer(id) {
+  const box = $('#btlchoices'), right = id === btlRound.answer, f = BTL_FALLACIES.find(x => x.id === btlRound.answer);
+  box.classList.add('answered');
+  box.querySelector(`[data-id="${btlRound.answer}"]`).classList.add('right');
+  if (!right) box.querySelector(`[data-id="${id}"]`).classList.add('wrong');
+  // the game's runs: from the 5th right (or wrong) call in a row, each one moves 20 supporters instead of 10
+  if (right) { btlRight++; btlWrong = 0; } else { btlWrong++; btlRight = 0; }
+  const swing = (right ? btlRight : btlWrong) >= 5 ? 20 : 10;
+  btlYou = clamp(btlYou + (right ? swing : -swing), 0, 100); btlCrowd();
+  const over = btlYou === 100 ? "Dana Dodge's podium explodes. You win the debate!" : btlYou === 0 ? 'Your podium explodes. Dana wins this one.' : '';
+  $('#btlwhy').innerHTML = `<b class="${right ? 'sk-win' : 'sk-lose'}">${right ? `Right call! ${swing} supporters walk over to you.` : `Not quite. ${swing} of your supporters walk over to Dana.`}</b>` +
+    `<p><b>${esc(f.name)}:</b> ${esc(f.def)}</p><p class="mono muted">${esc(btlRound.why)}</p>` + (over ? `<p><b>${over}</b></p>` : '');
+  const next = document.createElement('button'); next.className = 'btn solid';
+  next.textContent = over ? 'New debate' : 'Next round ➜';
+  next.onclick = () => { if (over) { btlYou = 50; btlRight = btlWrong = 0; btlCrowd(); } btlPlay(); };
+  $('#btlwhy').append(next);
+}
+onEnter.debate = btlPlay;
+
+/* ---------- WorldView: live by a school through real dilemmas from the game ---------- */
+const wvBox = $('#wvstage'), WV_ROUNDS = 3;
+let wv, wvSchool, wvDeck, wvScore, wvN;
+function wvPick() {
+  wvBox.innerHTML = `<p class="mono muted wvstep">Choose your school</p><div class="wvschools">${Object.entries(wv.PHIL).map(([c, p]) =>
+    `<button data-c="${c}"><b>${esc(p.name)}</b><span>${esc(p.creed)}</span></button>`).join('')}</div>`;
+  wvBox.querySelectorAll('.wvschools button').forEach(b => b.addEventListener('click', () => wvStart(b.dataset.c)));
+}
+function wvStart(c) { wvSchool = c; wvScore = 0; wvN = 0; wvDeck = shuffled(wv.SCENES).slice(0, WV_ROUNDS); wvDilemma(); }
+function wvDilemma() {
+  const s = wvDeck[wvN], p = wv.PHIL[wvSchool];
+  const codes = shuffled([wvSchool, ...shuffled(Object.keys(wv.PHIL).filter(c => c !== wvSchool)).slice(0, 3)]); // as in the Trial: yours and three rivals
+  wvBox.innerHTML = `<p class="mono muted wvstep">Dilemma ${wvN + 1} of ${WV_ROUNDS} · living as a ${esc(p.who)}</p><p class="wvtext">${esc(s.text)}</p>` +
+    `<div class="choices wvchoices"></div><div class="skresult wvafter"></div>`;
+  const box = wvBox.querySelector('.wvchoices');
+  codes.forEach((c, i) => {
+    const b = document.createElement('button'); b.style.setProperty('--i', i); b.dataset.c = c;
+    b.innerHTML = `<span>${esc(s.opts[c][0])}</span>`;
+    b.onclick = () => wvAnswer(box, c);
+    box.append(b);
+  });
+}
+function wvAnswer(box, c) {
+  const right = c === wvSchool; if (right) wvScore++;
+  box.classList.add('answered');
+  box.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('right', b.dataset.c === wvSchool);
+    if (b.dataset.c === c && !right) b.classList.add('wrong');
+    b.insertAdjacentHTML('beforeend', `<em>${esc(wv.PHIL[b.dataset.c].name)}</em>`);
+  });
+  const last = ++wvN === WV_ROUNDS, after = wvBox.querySelector('.wvafter');
+  after.innerHTML = `<b class="${right ? 'sk-win' : 'sk-lose'}">${right ? 'True to your school.' : `That was the ${esc(wv.PHIL[c].who)} answer.`}</b>`;
+  const next = document.createElement('button'); next.className = 'btn solid';
+  next.textContent = last ? 'See how you did' : 'Next dilemma'; next.onclick = last ? wvEnd : wvDilemma;
+  after.append(next);
+}
+function wvEnd() {
+  const p = wv.PHIL[wvSchool], top = p.ranks[p.ranks.length - 1], need = wv.RANK_AT[wv.RANK_AT.length - 1];
+  wvBox.innerHTML = `<p class="mono muted wvstep">${esc(p.name)}</p><p class="wvtext">You stayed true to your school in <b>${wvScore} of ${WV_ROUNDS}</b> dilemmas.</p>` +
+    `<p>The full Trial is 20 dilemmas from a pool of ${wv.SCENES.length}. Score ${need} or more and you become <b>${esc(top[0])}</b>, ${esc(top[1])}.</p><div class="plbtns"></div>`;
+  const row = wvBox.querySelector('.plbtns');
+  [['Try again', () => wvStart(wvSchool), 'btn solid'], ['Choose another school', wvPick, 'btn']].forEach(([t, f, cls]) => {
+    const b = document.createElement('button'); b.className = cls; b.textContent = t; b.onclick = f; row.append(b);
+  });
+}
+// data.js defines add() and the schools; each scenes file adds 30 dilemmas
+Promise.all(['data.js', ...[1, 2, 3, 4, 5, 6].map(i => `scenes-${i}.js`)].map(f =>
+  fetch('https://akashi7766.github.io/WorldView/' + f).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })))
+  .then(srcs => { wv = new Function(srcs.join('\n') + '\nreturn { PHIL, SCENES, RANK_AT };')(); wvPick(); })
+  .catch(() => { wvBox.innerHTML = "<p>Couldn't load the game's dilemmas. Use Play the game to try the full version.</p>"; });
 
 /* ---------- Bonds: Emi's opening scenes, taken from the game's dialogue data ---------- */
 // lines from CharacterTalk_Manager, replies + stat gates from bubbleButton_Manager, +1 bond where the scene's `correct` index lands
